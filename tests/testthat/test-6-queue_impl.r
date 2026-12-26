@@ -7,15 +7,20 @@ fx = function(x) x*2
 test_that("local, explicit", {
     w = workers(n_jobs=4, qsys_id="local")
     r = Q(fx, x=1:3, workers=w, timeout=10L)
+    expect_equal(nrow(w$env()), 0)
     success = w$cleanup()
     expect_equal(r, as.list(1:3*2))
     expect_true(success)
 })
 
-test_that("local, n_jobs=0", {
+test_that("local execution works without any available ports", {
+    old = options(clustermq.ports=integer(), clustermq.scheduler="multicore")
+    on.exit(options(old))
     fx = function(x) x*2
     r = Q(fx, x=1:3, n_jobs=0, timeout=10L)
     expect_equal(r, as.list(1:3*2))
+    options(clustermq.scheduler="local")
+    expect_equal(Q(fx, x=1:3), r)
 })
 
 test_that("qsys_multicore", {
