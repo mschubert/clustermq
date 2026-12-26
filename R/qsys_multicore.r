@@ -25,6 +25,7 @@ MULTICORE = R6::R6Class("MULTICORE",
                     sink(file=fout, type="output")
                     sink(file=fout, type="message")
                     on.exit({ sink(type="message"); sink(type="output"); close(fout) })
+                    rm(list=ls(envir=.GlobalEnv, all.names=TRUE), envir=.GlobalEnv)
                     clustermq:::worker(m)
                 }
                 p = parallel::mcparallel(quote(wrapper(private$addr, log_i)))

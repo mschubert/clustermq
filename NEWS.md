@@ -2,6 +2,7 @@
 
 * Workers are now reset explicitly, avoiding stale results after timeouts
 * Workers now avoid argument name conflicts by passing a closure
+* Fix a bug where multicore workers could access the parent `.GlobalEnv`
 
 # clustermq 0.10.1
 

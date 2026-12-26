@@ -30,6 +30,31 @@ test_that("qsys_multicore", {
     expect_equal(r, as.list(1:3*2))
 })
 
+test_that("multicore workers do not inherit globals from the parent", {
+    skip_on_os("windows")
+    stopifnot(!exists(".cmq_test_offset", envir=.GlobalEnv, inherits=FALSE))
+    assign(".cmq_test_offset", 10, envir=.GlobalEnv)
+    on.exit(rm(".cmq_test_offset", envir=.GlobalEnv))
+    fx = function(x) x + .cmq_test_offset
+    environment(fx) = .GlobalEnv
+
+    w = workers(n_jobs=1, qsys_id="multicore", reuse=FALSE)
+    expect_error(Q(fx, x=1, workers=w, timeout=10L), ".cmq_test_offset", fixed=TRUE)
+    expect_identical(fx(1), 11)
+})
+
+test_that("multicore workers can use captured variables and explicit exports", {
+    skip_on_os("windows")
+    fx = local({
+        offset = 10
+        function(x) x + offset + .cmq_test_export
+    }, envir=new.env(parent=.GlobalEnv))
+
+    w = workers(n_jobs=1, qsys_id="multicore", reuse=FALSE)
+    r = Q(fx, x=1:2, export=list(.cmq_test_export=20), workers=w, timeout=10L)
+    expect_identical(r, list(31, 32))
+})
+
 test_that("qsys_multicore with reuse=TRUE", {
     skip_on_os("windows")
     w = workers(n_jobs=4, qsys_id="multicore", reuse=TRUE)
