@@ -1,3 +1,5 @@
+utils::globalVariables(".cmq_runner") # worker .GlobalEnv
+
 #' Master controlling the workers
 #'
 #' exchanging messages between the master and workers works the following way:
@@ -80,7 +82,7 @@ master = function(pool, iter, rettype="list", fail_on_error=TRUE,
         if (submit_index[1] <= n_calls) {
             # if we have work, send it to the worker
             submit_index = submit_index[submit_index <= n_calls]
-            pool$send_eval(.cmq_work_chunk(chunk), chunk=chunk(iter, submit_index))
+            pool$send_eval(.cmq_runner(chunk), chunk=chunk(iter, submit_index))
             jobs_running = jobs_running + length(submit_index)
             submit_index = submit_index + chunk_size
 

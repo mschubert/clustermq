@@ -72,13 +72,13 @@ work_chunk = function(df, fun, const=list(), rettype="list",
 #' @inheritParams work_chunk
 #' @return A closure that accepts a chunk and calls `work_chunk` with the captured arguments
 #' @keywords internal
-.cmq_work_chunk = function(fun, const=list(), rettype="list", common_seed=NULL) {
+make_runner = function(fun, const=list(), rettype="list", common_seed=NULL) {
     force(fun)
     force(const)
     force(rettype)
     force(common_seed)
 
-    function(df, progress=FALSE) {
-        work_chunk(df, fun, const, rettype, common_seed, progress)
+    function(df) {
+        work_chunk(df, fun, const, rettype, common_seed)
     }
 }

@@ -102,13 +102,13 @@ w$send_eval(expression, ...)
 The arguments in `...` supply values for the expression. For each batch,
 `Q()` creates a closure that captures the function, constant arguments,
 return type and seed. Each worker receives this closure once and then
-receives the rows for each chunk. The name `.cmq_work_chunk` is reserved
+receives the rows for each chunk. The name `.cmq_runner` is reserved
 for this closure.
 
 ```{r eval=FALSE}
-runner = clustermq:::.cmq_work_chunk(fun, const, rettype, common_seed)
-w$env(.cmq_work_chunk=runner)
-w$send_eval(.cmq_work_chunk(chunk), chunk=clustermq:::chunk(iter, submit_index))
+runner = clustermq:::make_runner(fun, const, rettype, common_seed)
+w$env(.cmq_runner=runner)
+w$send_eval(.cmq_runner(chunk), chunk=clustermq:::chunk(iter, submit_index))
 ```
 
 #### Worker environment

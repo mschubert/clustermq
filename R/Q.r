@@ -5,6 +5,7 @@
 #' @param const           A list of constant arguments passed to each function call
 #' @param export          Named list of objects to export to the worker
 #' @param pkgs            Character vector of packages to load on the worker
+#'                        (attached to the current R session for LOCAL execution)
 #' @param seed            A seed to set for each function call
 #' @param memory          Short for `template=list(memory=value)`
 #' @param template        A named list of values to fill in the scheduler template

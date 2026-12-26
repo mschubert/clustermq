@@ -2,8 +2,8 @@
 % Please edit documentation in R/qsys_local.r
 \name{LOCAL}
 \alias{LOCAL}
-\title{Placeholder for local processing}
+\title{Sequential execution in the current R session}
 \description{
-Mainly so tests pass without setting up a scheduler
+Runs all calls in a single chunk without submitting worker jobs.
 }
 \keyword{internal}

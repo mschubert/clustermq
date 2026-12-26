@@ -23,6 +23,32 @@ test_that("local execution works without any available ports", {
     expect_equal(Q(fx, x=1:3), r)
 })
 
+test_that("local exports are shared with helpers and leave globals unchanged", {
+    stopifnot(!exists(".cmq_test_offset", envir=.GlobalEnv, inherits=FALSE))
+    assign(".cmq_test_offset", 10, envir=.GlobalEnv)
+    on.exit(rm(".cmq_test_offset", envir=.GlobalEnv))
+    helper = function(x) x + .cmq_test_offset
+    fx = function(x) .cmq_test_helper(x)
+    environment(helper) = .GlobalEnv
+    environment(fx) = .GlobalEnv
+
+    r = Q(fx, x=1:2, n_jobs=0, export=list(.cmq_test_helper=helper, .cmq_test_offset=20))
+    expect_identical(r, list(21, 22))
+    expect_identical(helper(1), 11)
+    expect_false(exists(".cmq_test_helper", envir=.GlobalEnv, inherits=FALSE))
+    expect_error(Q(helper, x=1, n_jobs=0), ".cmq_test_offset", fixed=TRUE)
+})
+
+test_that("local exports preserve captured variables and the original closure", {
+    fx = local({
+        offset = 10
+        function(x) x + offset + .cmq_test_export
+    }, envir=new.env(parent=.GlobalEnv))
+    r = Q(fx, x=1:2, export=list(.cmq_test_export=20), n_jobs=0)
+    expect_identical(r, list(31, 32))
+    expect_false(exists(".cmq_test_export", envir=environment(fx), inherits=FALSE))
+})
+
 test_that("qsys_multicore", {
     skip_on_os("windows")
     w = workers(n_jobs=4, qsys_id="multicore", reuse=FALSE)

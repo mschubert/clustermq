@@ -34,7 +34,8 @@ Q(
 
 \item{export}{Named list of objects to export to the worker}
 
-\item{pkgs}{Character vector of packages to load on the worker}
+\item{pkgs}{Character vector of packages to load on the worker
+(attached to the current R session for LOCAL execution)}
 
 \item{seed}{A seed to set for each function call}
 

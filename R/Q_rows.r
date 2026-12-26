@@ -30,15 +30,14 @@ Q_rows = function(df, fun, const=list(), export=list(), pkgs=c(), seed=128965,
         stop("Worker needs about 23 MB overhead, set memory>=50")
     if (is.na(seed) || length(seed) != 1)
         stop("'seed' needs to be a length-1 integer")
-    if (".cmq_work_chunk" %in% names(export))
-        stop("'.cmq_work_chunk' is reserved for internal use")
+    if (".cmq_runner" %in% names(export))
+        stop("'.cmq_runner' is reserved for internal use")
 
     fun = match.fun(fun)
     df = as.data.frame(df, check.names=FALSE, stringsAsFactors=FALSE)
     n_calls = nrow(df)
     seed = as.integer(seed)
     check_args(fun, df, const)
-    runner = .cmq_work_chunk(fun, const, rettype, seed)
 
     # run sequentially if local execution
     is_local = if (!is.null(workers))
@@ -46,14 +45,8 @@ Q_rows = function(df, fun, const=list(), export=list(), pkgs=c(), seed=128965,
     else
         isTRUE(n_jobs == 0) || toupper(getOption("clustermq.scheduler", qsys_default)) == "LOCAL"
     if (is_local) {
-        if (is.null(workers) && verbose)
-            message("Running sequentially ('LOCAL') ...")
-        list2env(export, envir=environment(fun))
-        for (pkg in pkgs) # is it possible to attach the package to fun's env?
-            library(pkg, character.only=TRUE)
-        re = runner(df, progress=TRUE)
-        return(summarize_result(re$result, length(re$errors), length(re$warnings),
-                                re[c("errors", "warnings")], fail_on_error=fail_on_error))
+        local = if (is.null(workers)) LOCAL$new(verbose=verbose) else workers$workers
+        return(local$run(df, fun, const, export, pkgs, rettype, seed, fail_on_error, verbose))
     }
 
     # set up workers
@@ -68,7 +61,7 @@ Q_rows = function(df, fun, const=list(), export=list(), pkgs=c(), seed=128965,
     } else {
         n_jobs = workers$workers_total
     }
-    workers$env(.cmq_work_chunk=runner)
+    workers$env(.cmq_runner=make_runner(fun, const, rettype, seed))
     workers$pkg(pkgs)
     objs = do.call(workers$env, export)
     obj_size = structure(sum(objs$size), class="object_size")
