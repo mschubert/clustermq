@@ -32,20 +32,7 @@ master = function(pool, iter, rettype="list", fail_on_error=TRUE,
     n_errors = 0
     n_warnings = 0
     shutdown = FALSE
-    penv = pool$env()
-    obj_size = structure(sum(penv$size), class="object_size")
-    obj_size_fmt = format(obj_size, big.mark=",", units="auto")
-    if (is.infinite(timeout)) {
-        timeout = -1L
-    } else {
-        timeout = timeout * 1000 # Rcpp API uses msec
-    }
-
-    #TODO: warn before serialization, create pool+env & then submit
-    if (obj_size/1e6 > getOption("clustermq.data.warning", 500))
-        warning("Common data is ", obj_size_fmt, ". Recommended limit is ",
-                getOption("clustermq.data.warning", 500),
-                " Mb (set by clustermq.data.warning option)", immediate.=TRUE)
+    timeout = if (is.infinite(timeout)) -1L else timeout * 1000 # Rcpp API in msec
 
     if (pool$reusable) {
         pool$reset()
@@ -54,11 +41,8 @@ master = function(pool, iter, rettype="list", fail_on_error=TRUE,
     }
 
     if (verbose) {
-        message("Running ", format(n_calls, big.mark=",", scientific=FALSE),
-                " calculations (", nrow(penv), " objs/", obj_size_fmt,
-                " common; ", chunk_size, " calls/chunk) ...")
-        pb = progress::progress_bar$new(total = n_calls,
-                format = "[:bar] :percent (:wup/:wtot wrk) eta: :eta")
+        fmt = "[:bar] :percent (:wup/:wtot wrk) eta: :eta"
+        pb = progress::progress_bar$new(total=n_calls, format=fmt)
         pb$tick(0, tokens=list(wtot=pool$workers_total, wup=pool$workers_running))
     }
 
