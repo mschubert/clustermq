@@ -40,6 +40,7 @@ Q_rows = function(df, fun, const=list(), export=list(), pkgs=c(), seed=128965,
     check_args(fun, df, const)
     runner = .cmq_work_chunk(fun, const, rettype, seed)
 
+    # run sequentially if local execution
     is_local = if (!is.null(workers))
         inherits(workers$workers, "LOCAL")
     else
@@ -55,19 +56,18 @@ Q_rows = function(df, fun, const=list(), export=list(), pkgs=c(), seed=128965,
                                 re[c("errors", "warnings")], fail_on_error=fail_on_error))
     }
 
-    # set up workers if none provided
+    # set up workers
     if (is.null(workers)) {
         if (is.null(n_jobs) && is.null(job_size))
             stop("n_jobs or job_size is required")
         n_jobs = Reduce(min, c(ceiling(n_calls / job_size), n_jobs, n_calls))
-    } else {
-        n_jobs = Inf #todo: number of workers
-    }
-    if (n_calls > n_jobs*max_calls_worker)
-        stop("n_jobs and max_calls_worker provide fewer call slots than required")
-    if (is.null(workers))
+        if (n_calls > n_jobs*max_calls_worker)
+            stop("n_jobs and max_calls_worker provide fewer call slots than required")
         workers = workers(n_jobs, reuse=FALSE, template=template,
                           log_worker=log_worker, verbose=verbose)
+    } else {
+        n_jobs = workers$workers_total
+    }
     workers$env(.cmq_work_chunk=runner)
     workers$pkg(pkgs)
     objs = do.call(workers$env, export)
