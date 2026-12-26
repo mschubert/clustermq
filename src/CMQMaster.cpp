@@ -8,6 +8,7 @@ RCPP_MODULE(cmq_master) {
         .method("context", &CMQMaster::context)
         .method("listen", &CMQMaster::listen)
         .method("close", &CMQMaster::close)
+        .method("reset", &CMQMaster::reset)
         .method("recv", &CMQMaster::recv)
         .method("send_eval", &CMQMaster::send_eval)
         .method("send_shutdown", &CMQMaster::send_shutdown)

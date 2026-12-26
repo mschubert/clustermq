@@ -90,6 +90,12 @@ public:
         return is_cleaned_up;
     }
 
+    void reset() {
+        // Keep in-flight calls so close() can still identify busy workers
+        for (auto &kv : peers)
+            kv.second.call_ref = -1;
+    }
+
     SEXP recv(int timeout=-1) {
         int data_offset;
         std::vector<zmq::message_t> msgs;
@@ -108,6 +114,10 @@ public:
             auto n = recv_multipart(sock, std::back_inserter(msgs));
             data_offset = register_peer(msgs);
         } while(data_offset >= msgs.size());
+
+        // New workers and late replies after reset only signal availability
+        if (peers.at(cur).call_ref == -1)
+            return R_NilValue;
 
         return msg2r(std::move(msgs[data_offset]), true);
     }

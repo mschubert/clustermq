@@ -36,6 +36,9 @@ Pool = R6::R6Class("Pool",
         current = function() {
             private$master$current()
         },
+        reset = function() {
+            invisible(private$master$reset())
+        },
 
         add = function(qsys, n, ...) {
             self$workers = qsys$new(addr=private$addr, master=private$master, n_jobs=n, ...)

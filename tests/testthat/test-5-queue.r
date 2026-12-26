@@ -84,6 +84,21 @@ test_that("worker timeout throws error", {
     ))
 })
 
+test_that("reusing a pool after a timeout ignores the late result", {
+    skip_on_os("windows")
+    w = workers(n_jobs=1, qsys_id="multicore", reuse=TRUE)
+    on.exit(w$cleanup())
+
+    # Start the worker before applying the short timeout.
+    Q(identity, x="ready", workers=w, timeout=10L)
+    slow = function(x) {
+        Sys.sleep(1)
+        x
+    }
+    expect_error(Q(slow, x="old", workers=w, timeout=0.25), "timed out")
+    expect_identical(Q(identity, x="new", workers=w, timeout=10L), list("new"))
+})
+
 test_that("Q with expired workers throws error quickly", {
     skip_on_cran()
     skip_on_os("windows")

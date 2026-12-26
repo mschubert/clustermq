@@ -47,8 +47,11 @@ master = function(pool, iter, rettype="list", fail_on_error=TRUE,
                 getOption("clustermq.data.warning", 500),
                 " Mb (set by clustermq.data.warning option)", immediate.=TRUE)
 
-    if (!pool$reusable)
+    if (pool$reusable) {
+        pool$reset()
+    } else {
         on.exit(pool$cleanup(timeout=0L))
+    }
 
     if (verbose) {
         message("Running ", format(n_calls, big.mark=",", scientific=FALSE),

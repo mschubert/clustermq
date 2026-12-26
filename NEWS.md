@@ -1,3 +1,7 @@
+# git head
+
+* Workers are now reset explicitly, avoiding stale results after timeouts
+
 # clustermq 0.10.1
 
 * Simplified SGE-derived scheduler code

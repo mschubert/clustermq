@@ -67,6 +67,22 @@ test_that("call references are matched properly", {
     expect_true(w$cleanup())
 })
 
+test_that("reset discards the pending result and leaves the worker available", {
+    skip_on_os("windows")
+    w = workers(1, qsys_id="multicore")
+    on.exit(w$cleanup())
+    expect_null(w$recv(5000L))
+
+    old = w$send_eval("old")
+    w$reset()
+    expect_null(w$recv(5000L))
+
+    ref = w$send_eval("new")
+    expect_gt(ref, old)
+    expect_identical(w$recv(5000L), "new")
+    expect_equal(w$current()$call_ref, ref)
+})
+
 test_that("multiprocess", {
     skip("https://github.com/r-lib/processx/issues/236")
 
