@@ -72,8 +72,13 @@ Q_rows = function(df, fun, const=list(), export=list(), pkgs=c(), seed=128965,
     workers$pkg(pkgs)
     objs = do.call(workers$env, export)
     obj_size = structure(sum(objs$size), class="object_size")
+    obj_size_fmt = format(obj_size, big.mark=",", units="auto")
     if (!is.null(template$memory) && 2*obj_size/1024^2 > template$memory)
         stop("Not enough memory requested to unserialize data on workers")
+    limit = getOption("clustermq.data.warning", 500)
+    if (obj_size/1e6 > limit)
+        warning("Common data is ", obj_size_fmt, ". Recommended limit is ",
+                limit, " Mb (set by clustermq.data.warning option)", immediate.=TRUE)
 
     # heuristic for chunk size
     if (is.na(chunk_size))
@@ -86,11 +91,6 @@ Q_rows = function(df, fun, const=list(), export=list(), pkgs=c(), seed=128965,
     chunk_size = max(chunk_size, 1)
 
     # process calls
-    obj_size_fmt = format(obj_size, big.mark=",", units="auto")
-    limit = getOption("clustermq.data.warning", 500)
-    if (obj_size/1e6 > limit)
-        warning("Common data is ", obj_size_fmt, ". Recommended limit is ",
-                limit, " Mb (set by clustermq.data.warning option)", immediate.=TRUE)
     if (verbose)
         message("Running ", format(n_calls, big.mark=",", scientific=FALSE),
                 " calculations (", nrow(objs), " objs/", obj_size_fmt,
