@@ -92,20 +92,23 @@ On the master's side, we wait until a worker connects:
 msg = w$recv() # this will block until a worker is ready
 ```
 
-We can then send any expression to be evaluated on the worker using the `send`
+We can then send any expression to be evaluated on the worker using the `send_eval`
 method:
 
 ```{r eval=FALSE}
 w$send_eval(expression, ...)
 ```
 
-After the expression (in `...`), any variables that should be passed along with
-the call can be added. For batch processing that `clustermq` usually does, this
-command is `work_chunk`, where the `chunk` data is added:
+The arguments in `...` supply values for the expression. For each batch,
+`Q()` creates a closure that captures the function, constant arguments,
+return type and seed. Each worker receives this closure once and then
+receives the rows for each chunk. The name `.cmq_work_chunk` is reserved
+for this closure.
 
 ```{r eval=FALSE}
-w$send(clustermq:::work_chunk(chunk, fun, const, rettype, common_seed),
-       chunk = chunk(iter, submit_index))
+runner = clustermq:::.cmq_work_chunk(fun, const, rettype, common_seed)
+w$env(.cmq_work_chunk=runner)
+w$send_eval(.cmq_work_chunk(chunk), chunk=clustermq:::chunk(iter, submit_index))
 ```
 
 #### Worker environment
@@ -182,7 +185,7 @@ R_tryEvalSilent(cmd, env, &err);
 If an error occurs in this evaluation will be returned as a structure with
 class `worker_error`. If a developer wants to catch errors and warnings in a
 more fine-grained manner, it is recommended to add their own `callingHandlers`
-to `cmd` (as _clustermq_ does work its `work_chunk`).
+to `cmd` as _clustermq_ does in `work_chunk()`.
 
 ### Worker - Master communication
 

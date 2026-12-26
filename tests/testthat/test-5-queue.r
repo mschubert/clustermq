@@ -38,6 +38,21 @@ test_that("export", {
     expect_equal(r, as.list(1:3*2+20))
 })
 
+test_that("worker exports are independent of chunk runner arguments", {
+    skip_on_os("windows")
+    fx = function(x, y) fun(x) + y + const$y + common_seed + rettype + work_chunk
+    environment(fx) = globalenv()
+    exports = list(fun=function(x, ...) x*2, const=list(y=3), common_seed=4,
+                   rettype=5, work_chunk=6)
+    w = workers(n_jobs=1, qsys_id="multicore", reuse=TRUE)
+    on.exit(w$cleanup())
+
+    r = Q(fx, x=1:3, const=list(y=1), export=exports, rettype="numeric",
+          chunk_size=1, workers=w, timeout=10L)
+    expect_identical(r, c(21, 23, 25))
+    expect_identical(Q(identity, x=42, workers=w, timeout=10L), list(42))
+})
+
 test_that("load package on worker", {
     skip_on_os("windows")
     fx = function(x) splitIndices(1,1)

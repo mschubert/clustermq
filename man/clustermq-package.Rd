@@ -42,6 +42,7 @@ Useful links:
 
 Authors:
 \itemize{
+  \item Michael Schubert \email{mschu.dev@gmail.com} (\href{https://orcid.org/0000-0002-6862-5221}{ORCID}) [copyright holder]
   \item ZeroMQ authors (source files in 'src/libzmq' and 'src/cppzmq') [copyright holder]
 }
 

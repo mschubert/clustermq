@@ -3,7 +3,7 @@
 #' @param fun             A function to call
 #' @param ...             Objects to be iterated in each function call
 #' @param const           A list of constant arguments passed to each function call
-#' @param export          List of objects to be exported to the worker
+#' @param export          Named list of objects to export to the worker
 #' @param pkgs            Character vector of packages to load on the worker
 #' @param seed            A seed to set for each function call
 #' @param memory          Short for `template=list(memory=value)`

@@ -32,7 +32,7 @@ master = function(pool, iter, rettype="list", fail_on_error=TRUE,
     n_errors = 0
     n_warnings = 0
     shutdown = FALSE
-    penv = pool$env(work_chunk=work_chunk)
+    penv = pool$env()
     obj_size = structure(sum(penv$size), class="object_size")
     obj_size_fmt = format(obj_size, big.mark=",", units="auto")
     if (is.infinite(timeout)) {
@@ -96,8 +96,7 @@ master = function(pool, iter, rettype="list", fail_on_error=TRUE,
         if (submit_index[1] <= n_calls) {
             # if we have work, send it to the worker
             submit_index = submit_index[submit_index <= n_calls]
-            pool$send_eval(work_chunk(chunk, fun=fun, const=const, rettype=rettype,
-                common_seed=common_seed), chunk=chunk(iter, submit_index))
+            pool$send_eval(.cmq_work_chunk(chunk), chunk=chunk(iter, submit_index))
             jobs_running = jobs_running + length(submit_index)
             submit_index = submit_index + chunk_size
 

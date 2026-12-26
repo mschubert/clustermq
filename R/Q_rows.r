@@ -30,6 +30,8 @@ Q_rows = function(df, fun, const=list(), export=list(), pkgs=c(), seed=128965,
         stop("Worker needs about 23 MB overhead, set memory>=50")
     if (is.na(seed) || length(seed) != 1)
         stop("'seed' needs to be a length-1 integer")
+    if (".cmq_work_chunk" %in% names(export))
+        stop("'.cmq_work_chunk' is reserved for internal use")
 
     fun = match.fun(fun)
     df = as.data.frame(df, check.names=FALSE, stringsAsFactors=FALSE)
@@ -54,7 +56,8 @@ Q_rows = function(df, fun, const=list(), export=list(), pkgs=c(), seed=128965,
     if (is.null(workers))
         workers = workers(n_jobs, reuse=FALSE, template=template,
                           log_worker=log_worker, verbose=verbose)
-    workers$env(fun=fun, rettype=rettype, common_seed=seed, const=const)
+    runner = .cmq_work_chunk(fun, const, rettype, seed)
+    workers$env(.cmq_work_chunk=runner)
     workers$pkg(pkgs)
     objs = do.call(workers$env, export)
     if (!is.null(template$memory) && 2*sum(objs$size)/1024^2 > template$memory)
@@ -75,8 +78,7 @@ Q_rows = function(df, fun, const=list(), export=list(), pkgs=c(), seed=128965,
         list2env(export, envir=environment(fun))
         for (pkg in pkgs) # is it possible to attach the package to fun's env?
             library(pkg, character.only=TRUE)
-        re = work_chunk(df=df, fun=fun, const=const, rettype=rettype,
-                        common_seed=seed, progress=TRUE)
+        re = runner(df, progress=TRUE)
         summarize_result(re$result, length(re$errors), length(re$warnings),
                          re[c("errors", "warnings")], fail_on_error=fail_on_error)
     } else {

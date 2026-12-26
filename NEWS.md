@@ -1,6 +1,7 @@
 # git head
 
 * Workers are now reset explicitly, avoiding stale results after timeouts
+* Workers now avoid argument name conflicts by passing a closure
 
 # clustermq 0.10.1
 

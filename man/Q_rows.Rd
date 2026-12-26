@@ -32,7 +32,7 @@ Q_rows(
 
 \item{const}{A list of constant arguments passed to each function call}
 
-\item{export}{List of objects to be exported to the worker}
+\item{export}{Named list of objects to export to the worker}
 
 \item{pkgs}{Character vector of packages to load on the worker}
 
