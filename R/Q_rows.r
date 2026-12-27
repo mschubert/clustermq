@@ -28,7 +28,8 @@ Q_rows = function(df, fun, const=list(), export=list(), pkgs=c(), seed=128965,
         template$memory = memory
     if (!is.null(template$memory) && template$memory < 50)
         stop("Worker needs about 23 MB overhead, set memory>=50")
-    if (is.na(seed) || length(seed) != 1)
+    seed = suppressWarnings(as.integer(seed))
+    if (length(seed) != 1 || is.na(seed))
         stop("'seed' needs to be a length-1 integer")
     if (".cmq_runner" %in% names(export))
         stop("'.cmq_runner' is reserved for internal use")
@@ -36,7 +37,6 @@ Q_rows = function(df, fun, const=list(), export=list(), pkgs=c(), seed=128965,
     fun = match.fun(fun)
     df = as.data.frame(df, check.names=FALSE, stringsAsFactors=FALSE)
     n_calls = nrow(df)
-    seed = as.integer(seed)
     check_args(fun, df, const)
 
     # run sequentially if local execution

@@ -23,6 +23,10 @@ test_that("local execution works without any available ports", {
     expect_equal(Q(fx, x=1:3), r)
 })
 
+test_that("seeds outside the integer range are rejected", {
+    expect_error(Q(identity, x=1, seed=.Machine$integer.max + 1, n_jobs=0), "'seed'")
+})
+
 test_that("local exports are shared with helpers and leave globals unchanged", {
     stopifnot(!exists(".cmq_test_offset", envir=.GlobalEnv, inherits=FALSE))
     assign(".cmq_test_offset", 10, envir=.GlobalEnv)

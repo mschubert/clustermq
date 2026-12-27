@@ -72,6 +72,19 @@ test_that("seed reproducibility", {
     expect_equal(r1, r2)
 })
 
+test_that("large seeds wrap consistently across local and multicore calls", {
+    skip_on_os("windows")
+    seed = .Machine$integer.max - 1L
+    fx = function(x) runif(1)
+    expected = lapply(c(seed, 0L, 1L), function(s) {
+        set.seed(s)
+        runif(1)
+    })
+    expect_identical(Q(fx, x=1:3, seed=seed, n_jobs=0), expected)
+    w = workers(n_jobs=2, qsys_id="multicore", reuse=FALSE)
+    expect_identical(Q(fx, x=1:3, seed=seed, workers=w, chunk_size=1, timeout=10L), expected)
+})
+
 test_that("master does not exit loop prematurely", {
     skip_on_os("windows")
     fx = function(x) {
