@@ -397,7 +397,7 @@ template file). This is widely untested, but would look the following for the
 module load {{ bashenv | default_bash_env }}
 # or: source activate {{ conda | default_conda_env_name }}
 # or: your environment activation command
-ulimit -v $(( 1024 * {{ memory | 4096 }} ))
+ulimit -v $(( 1024 * ({{ memory | 4096 }} - 25) ))
 CMQ_AUTH={{ auth }} R --no-save --no-restore -e 'clustermq:::worker("{{ master }}")'
 ```
 
@@ -456,7 +456,7 @@ to a file and have `clustermq.template` point to it.
 ##BSUB-q default                        # name of the queue (uncomment)
 ##BSUB-W {{ walltime | 6:00 }}          # walltime (uncomment)
 
-ulimit -v $(( 1024 * {{ memory | 4096 }} ))
+ulimit -v $(( 1024 * ({{ memory | 4096 }} - 25) ))
 CMQ_AUTH={{ auth }} R --no-save --no-restore -e 'clustermq:::worker("{{ master }}")'
 ```
 
@@ -519,7 +519,7 @@ to a file and have `clustermq.template` point to it.
 #$ -l mem_free=$(( 1024 * 1024 * {{ memory | 4096 }} )),h_rt={{ walltime | 3600 }},q=all.q
 #$ -ac application=clustermq,hostname={{ master }} # Tag the job
 
-ulimit -v $(( 1024 * {{ memory | 4096 }} ))
+ulimit -v $(( 1024 * ({{ memory | 4096 }} - 25) ))
 CMQ_AUTH={{ auth }} R --no-save --no-restore -e 'clustermq:::worker("{{ master }}")'
 ```
 
@@ -574,7 +574,7 @@ to a file and have `clustermq.template` point to it.
 #$ -l mem_free=$(( 1024 * 1024 * {{ memory | 4096 }} )),h_rt={{ walltime | 3600 }},q=all.q
 #$ -ac application=clustermq,hostname={{ master }} # Tag the job
 
-ulimit -v $(( 1024 * {{ memory | 4096 }} ))
+ulimit -v $(( 1024 * ({{ memory | 4096 }} - 25) ))
 CMQ_AUTH={{ auth }} R --no-save --no-restore -e 'clustermq:::worker("{{ master }}")'
 ```
 
@@ -618,7 +618,7 @@ to a file and have `clustermq.template` point to it.
 #$ -pe smp {{ cores | 1 }}         # number of cores to use per job
 #$ -l m_mem_free={{ memory | 1073741824 }} # 1 Gb in bytes
 
-ulimit -v $(( 1024 * {{ memory | 4096 }} ))
+ulimit -v $(( 1024 * ({{ memory | 4096 }} - 25) ))
 CMQ_AUTH={{ auth }} R --no-save --no-restore -e 'clustermq:::worker("{{ master }}")'
 ```
 
@@ -659,7 +659,7 @@ to a file and have `clustermq.template` point to it.
 #SBATCH --array=1-{{ n_jobs }}
 #SBATCH --cpus-per-task={{ cores | 1 }}
 
-ulimit -v $(( 1024 * {{ memory | 4096 }} ))
+ulimit -v $(( 1024 * ({{ memory | 4096 }} - 25) ))
 CMQ_AUTH={{ auth }} R --no-save --no-restore -e 'clustermq:::worker("{{ master }}")'
 ```
 
@@ -699,7 +699,7 @@ to a file and have `clustermq.template` point to it.
 #PBS -j oe
 ##PBS -q default
 
-ulimit -v $(( 1024 * {{ memory | 4096 }} ))
+ulimit -v $(( 1024 * ({{ memory | 4096 }} - 25) ))
 CMQ_AUTH={{ auth }} R --no-save --no-restore -e 'clustermq:::worker("{{ master }}")'
 ```
 
@@ -736,7 +736,7 @@ to a file and have `clustermq.template` point to it.
 #PBS -j oe
 ##PBS -q default
 
-ulimit -v $(( 1024 * {{ memory | 4096 }} ))
+ulimit -v $(( 1024 * ({{ memory | 4096 }} - 25) ))
 CMQ_AUTH={{ auth }} R --no-save --no-restore -e 'clustermq:::worker("{{ master }}")'
 ```
 

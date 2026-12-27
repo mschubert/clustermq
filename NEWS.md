@@ -3,6 +3,7 @@
 * Workers are now reset explicitly, avoiding stale results after timeouts
 * Workers now avoid argument name conflicts by passing a closure
 * Fix a bug where multicore workers could access the parent `.GlobalEnv`
+* Scheduler templates now reserve the documented 25 MiB memory margin (previously 25 KiB)
 
 # clustermq 0.10.1
 
