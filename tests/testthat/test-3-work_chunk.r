@@ -15,6 +15,24 @@ test_that("data types and arg names", {
                  setNames(rep(4,3), rownames(df)))
 })
 
+test_that("named scalars preserve call IDs and list results retain inner names", {
+    x = list(a=1:3, ` id `=6:8)
+    fx = function(a) c(score=a)
+    expect_identical(work_chunk(x, fx, rettype="integer")$result, setNames(1:3, 6:8))
+    expect_identical(work_chunk(x, fx)$result, setNames(lapply(1:3, fx), 6:8))
+})
+
+test_that("failed scalar calls retain their position and return type", {
+    fx = function(a) {
+        if (a == 2)
+            stop("failed")
+        c(score=a)
+    }
+    re = work_chunk(data.frame(a=1:3), fx, rettype="numeric")
+    expect_identical(re$result, setNames(c(1, NA_real_, 3), 1:3))
+    expect_identical(names(re$errors), "2")
+})
+
 test_that("check call classes", {
     df2 = df
     df2$a = list(matrix(1:4, nrow=2))

@@ -5,6 +5,7 @@
 * Fix a bug where multicore workers could access the parent `.GlobalEnv`
 * Scheduler templates now reserve the documented 25 MiB memory margin (previously 25 KiB)
 * Fix integer overflow that caused large seeds to produce different results across backends
+* Named scalar results now retain their call IDs and failed typed `NA`
 
 # clustermq 0.10.1
 

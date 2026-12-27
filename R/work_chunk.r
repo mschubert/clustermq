@@ -29,7 +29,8 @@ work_chunk = function(df, fun, const=list(), rettype="list",
         result = withCallingHandlers(
             withRestarts(
                 do.call(fun, c(list(...), const)),
-                muffleStop = function(e) if (rettype == "list") structure(e, class="error")
+                muffleStop = function(e)
+                    if (rettype == "list") structure(e, class="error") else vec_lookup[[rettype]]
             ),
             warning = function(w) {
                 wmsg = paste0("(#", chr_id, ") ", conditionMessage(w))
@@ -61,9 +62,10 @@ work_chunk = function(df, fun, const=list(), rettype="list",
     if (!is.null(common_seed))
         df$` seed ` = (df$` id ` + as.double(common_seed) - 1) %% .Machine$integer.max
 
-    re = stats::setNames(.mapply(fwrap, df, NULL), df$` id `)
+    re = .mapply(fwrap, df, NULL)
     if (rettype != "list")
-        re = unlist(re)
+        re = unlist(re, use.names=FALSE)
+    names(re) = df$` id `
     list(result = re, warnings = context$warnings, errors = context$errors)
 }
 
