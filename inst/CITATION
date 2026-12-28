@@ -1,17 +1,21 @@
 bibentry(
   bibtype  = "Article",
-  title    = "clustermq enables efficient parallelisation of genomic analyses",
-  author   = "Michael Schubert",
+  title    = "clustermq enables efficient parallelization of genomic analyses",
+  author   = person("Michael", "Schubert", comment = c(ORCID = "0000-0002-6862-5221")),
   journal  = "Bioinformatics",
-  month    = "May",
+  publisher = "Oxford University Press",
+  volume   = "35",
+  number   = "21",
+  pages    = "4493--4495",
+  month    = "November",
   year     = "2019",
   language = "en",
   doi      = "10.1093/bioinformatics/btz284",
-  url      = "https://github.com/mschubert/clustermq",
+  url      = "https://academic.oup.com/bioinformatics/article/35/21/4493/5499081",
   textVersion = paste(
     "Schubert, M.",
-    "clustermq enables efficient parallelisation of genomic analyses.",
-    "Bioinformatics (2019).",
+    "clustermq enables efficient parallelization of genomic analyses.",
+    "Bioinformatics 35(21), 4493-4495 (2019).",
     "doi:10.1093/bioinformatics/btz284"
   ),
   header = "To cite clustermq in publications use:"

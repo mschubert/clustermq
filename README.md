@@ -168,6 +168,6 @@ This project is part of my academic work, for which I will be evaluated on
 citations. If you like me to be able to continue working on research support
 tools like `clustermq`, please cite the article when using it for publications:
 
-> M Schubert. clustermq enables efficient parallelisation of genomic analyses.
-> *Bioinformatics* (2019).
+> Michael Schubert. clustermq enables efficient parallelization of genomic analyses.
+> *Bioinformatics* **35**(21), 4493–4495 (2019).
 > [doi:10.1093/bioinformatics/btz284](https://doi.org/10.1093/bioinformatics/btz284)
