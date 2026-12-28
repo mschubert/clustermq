@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use clustermq in a publication, please cite the article below."
+type: software
+title: clustermq
+authors:
+  - family-names: Schubert
+    given-names: Michael
+    orcid: https://orcid.org/0000-0002-6862-5221
+  - name: ZeroMQ authors
+license: Apache-2.0
+repository-code: https://github.com/mschubert/clustermq
+url: https://mschubert.github.io/clustermq/
+preferred-citation:
+  type: article
+  title: clustermq enables efficient parallelization of genomic analyses
+  authors:
+    - family-names: Schubert
+      given-names: Michael
+      orcid: https://orcid.org/0000-0002-6862-5221
+  journal: Bioinformatics
+  publisher:
+    name: Oxford University Press
+  year: 2019
+  month: 11
+  volume: 35
+  issue: 21
+  start: 4493
+  end: 4495
+  doi: 10.1093/bioinformatics/btz284
+  url: https://academic.oup.com/bioinformatics/article/35/21/4493/5499081

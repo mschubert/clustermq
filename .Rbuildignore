@@ -6,6 +6,7 @@ backup
 ^\.travis\.yml$
 ^\.travis-ssh\.sh$
 ^CITATION$
+^CITATION\.cff$
 ^_pkgdown\.yml$
 clustermq_[0-9.]+\.tar\.gz
 ^\.github$
