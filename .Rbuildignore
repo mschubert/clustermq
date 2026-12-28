@@ -20,3 +20,4 @@ clustermq_[0-9.]+\.tar\.gz
 ^src/libzmq/src/tweetnacl.c$
 ^src/cppzmq/\.
 ^windows$
+^doc$
