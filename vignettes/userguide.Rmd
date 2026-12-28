@@ -380,7 +380,7 @@ Examples for such environments or containers are:
 
 * [Bash module](https://envmodules.io/) environments
 * [Conda](https://docs.conda.io/) environments
-* [Docker](https://www.docker.com/)/[Singularity](https://singularity.lbl.gov/) containers
+* [Docker](https://www.docker.com/) or [Apptainer (formerly Singularity)](https://apptainer.org/documentation/) containers
 
 It should be possible to activate them in the job submission script (i.e., the
 template file). This is widely untested, but would look the following for the

@@ -193,9 +193,9 @@ SINGULARITYENV_APPEND_PATH=/opt/pbs/bin
 singularity exec --bind /opt/pbs/bin r_image.sif Rscript master_script.R
 ```
 
-A working example of binding SLURM into a CentOS 7 container image from a
-CentOS 7 host is available at
-https://groups.google.com/a/lbl.gov/d/msg/singularity/syLcsIWWzdo/NZvF2Ud2AAAJ
+The [Singularity discussion on Google Groups](https://groups.google.com/a/lbl.gov/g/singularity/c/syLcsIWWzdo/m/NZvF2Ud2AAAJ)
+includes a working example of binding SLURM from a CentOS 7 host into a
+CentOS 7 container.
 
 Alternatively, you can create a script that uses SSH to execute the scheduler
 on the login node. For this, you will need an SSH client in the container,
