@@ -73,6 +73,7 @@ test_that("using the proxy without pool and forward", {
 
     pr = parallel::mccollect(p, wait=TRUE, timeout=0.5)
     expect_equal(names(pr), as.character(p$pid))
+    expect_false(inherits(pr[[1]], "try-error"))
 })
 
 test_that("using the proxy without pool and forward, 2 workers", {
@@ -101,6 +102,7 @@ test_that("using the proxy without pool and forward, 2 workers", {
     m$close(500L)
     pr = parallel::mccollect(p, wait=TRUE, timeout=0.5)
     expect_equal(names(pr), as.character(p$pid))
+    expect_false(inherits(pr[[1]], "try-error"))
 })
 
 test_that("full SSH connection", {

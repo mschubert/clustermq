@@ -32,7 +32,8 @@ ssh_proxy = function(fwd_port, qsys_id=qsys_default) {
             stop("Remote SSH QSys ", sQuote(qsys_id), " is not allowed")
         qsys = get(toupper(qsys_id), envir=parent.env(environment()))
         qsys = do.call(qsys$new, c(list(addr=addr, master=p), args))
-        on.exit(qsys$cleanup())
+        success = FALSE
+        on.exit(qsys$cleanup(success, timeout=5L))
 
         while(p$process_one()) {
             message("event at: ", Sys.time())
@@ -40,6 +41,7 @@ ssh_proxy = function(fwd_port, qsys_id=qsys_default) {
 
         message("shutting down")
         p$close(1000L)
+        success = TRUE
 
     }, error = function(e) {
         stop(e)
