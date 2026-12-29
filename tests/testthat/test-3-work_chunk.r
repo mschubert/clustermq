@@ -43,7 +43,7 @@ test_that("check call classes", {
 })
 
 test_that("do not unlist matrix in data.frame", {
-    elm = structure(1:4, .Dim = c(2,2), .Dimnames=list(c("r1","r2"), c("c1","c2")))
+    elm = matrix(1:4, nrow=2, dimnames=list(c("r1","r2"), c("c1","c2")))
     df2 = structure(list(expr = structure(list(expr = elm))))
 
     fx = function(...) list(...)
