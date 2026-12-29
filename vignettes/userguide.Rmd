@@ -247,7 +247,7 @@ As [BiocParallel](https://bioconductor.org/packages/release/bioc/html/BiocParall
 supports `foreach` too, this means we can run all packages that use `BiocParallel`
 on the cluster as well via `DoparParam`.
 
-```{r}
+```{r eval=requireNamespace("BiocParallel", quietly=TRUE)}
 library(BiocParallel)
 
 # the number of jobs is ignored here since we're using the LOCAL scheduler
