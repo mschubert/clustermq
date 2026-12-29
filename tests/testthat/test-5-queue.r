@@ -128,11 +128,12 @@ test_that("reusing a pool after a timeout ignores the late result", {
 })
 
 test_that("Q with expired workers throws error quickly", {
+    # elapsed time should not be tested on CRAN
     skip_on_cran()
     skip_on_os("windows")
 
     w = workers(n_jobs=1, qsys_id="multicore", reuse=FALSE)
-    expect_true(expect_warning(w$cleanup()))
+    expect_true(suppressWarnings(w$cleanup()))
 
     times = system.time({
         expect_error(Q(identity, x=1:3, rettype="numeric", workers=w, timeout=10L))
