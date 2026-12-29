@@ -24,7 +24,7 @@
 #'
 #' @docType package
 #' @keywords internal
-#' @useDynLib clustermq
+#' @useDynLib clustermq, .registration=TRUE
 #' @import Rcpp
 #' @importFrom R6 R6Class
 "_PACKAGE"
