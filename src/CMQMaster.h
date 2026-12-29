@@ -60,10 +60,10 @@ public:
             }
 
             try {
-                int rc = zmq::poll(pitems, time_left);
+                zmq::poll(pitems, time_left);
                 if (pitems[0].revents) {
                     std::vector<zmq::message_t> msgs;
-                    auto n = recv_multipart(sock, std::back_inserter(msgs));
+                    std::ignore = recv_multipart(sock, std::back_inserter(msgs));
                     register_peer(msgs);
                 }
             } catch (zmq::error_t const &e) {
@@ -111,7 +111,7 @@ public:
 
             msgs.clear();
             timeout = poll(timeout);
-            auto n = recv_multipart(sock, std::back_inserter(msgs));
+            std::ignore = recv_multipart(sock, std::back_inserter(msgs));
             data_offset = register_peer(msgs);
         } while(data_offset >= msgs.size());
 
@@ -160,7 +160,7 @@ public:
     void proxy_submit_cmd(SEXP args, int timeout=10000) {
         poll(timeout);
         std::vector<zmq::message_t> msgs;
-        auto n = recv_multipart(sock, std::back_inserter(msgs));
+        std::ignore = recv_multipart(sock, std::back_inserter(msgs));
         register_peer(msgs);
         // msgs[0] == "proxy" routing id
         // msgs[1] == delimiter

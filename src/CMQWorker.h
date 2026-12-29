@@ -74,7 +74,7 @@ public:
 
     bool process_one() {
         std::vector<zmq::message_t> msgs;
-        auto n = recv_multipart(sock, std::back_inserter(msgs));
+        std::ignore = recv_multipart(sock, std::back_inserter(msgs));
 
 //        std::cout << "Received message: ";
 //        for (int i=0; i<msgs.size(); i++)
