@@ -56,7 +56,7 @@ public:
         return msg2r(std::move(msgs[2]), true);
     }
 
-    void add_pending_workers(int n) {
+    void add_pending_workers(int) {
         // proxy will always wait
     }
 
@@ -113,7 +113,7 @@ public:
             }
 
             zmq::multipart_t mp;
-            for (int i=0; i<msgs.size(); i++) {
+            for (std::size_t i=0; i<msgs.size(); i++) {
                 mp.push_back(zmq::message_t(msgs[i].data(), msgs[i].size()));
                 if (i >= 4) {
                     auto name = msgs[i++].to_string();
@@ -136,7 +136,7 @@ public:
             std::vector<zmq::message_t> msgs;
             std::ignore = recv_multipart(to_worker, std::back_inserter(msgs));
             zmq::multipart_t mp;
-            for (int i=0; i<msgs.size(); i++)
+            for (std::size_t i=0; i<msgs.size(); i++)
                 mp.push_back(std::move(msgs[i]));
             mp.send(to_master);
         }

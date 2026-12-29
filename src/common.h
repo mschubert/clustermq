@@ -3,6 +3,7 @@
 
 #include <Rcpp.h>
 #include <chrono>
+#include <cstddef>
 #include <string>
 #include <thread>
 #include <tuple>
@@ -35,7 +36,7 @@ typedef std::chrono::milliseconds ms;
 extern Rcpp::Function R_serialize;
 extern Rcpp::Function R_unserialize;
 
-void check_interrupt_fn(void *dummy);
+void check_interrupt_fn(void *);
 int pending_interrupt();
 zmq::message_t int2msg(const int val);
 zmq::message_t r2msg(SEXP data);

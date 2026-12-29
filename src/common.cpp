@@ -15,7 +15,7 @@ const char* wlife_t2str(wlife_t status) {
     }
 }
 
-void check_interrupt_fn(void *dummy) {
+void check_interrupt_fn(void *) {
     R_CheckUserInterrupt();
 }
 

@@ -97,7 +97,7 @@ public:
     }
 
     SEXP recv(int timeout=-1) {
-        int data_offset;
+        std::size_t data_offset;
         std::vector<zmq::message_t> msgs;
 
         do {
@@ -328,18 +328,18 @@ private:
         return timeout;
     }
 
-    int register_peer(std::vector<zmq::message_t> &msgs) {
+    std::size_t register_peer(std::vector<zmq::message_t> &msgs) {
 //        std::cout << "Received message: ";
 //        for (int i=0; i<msgs.size(); i++)
 //            std::cout << msgs[i].size() << " ";
 //        std::cout << "\n";
 
-        int cur_i = 0;
+        std::size_t cur_i = 0;
         if (msgs[1].size() != 0)
             ++cur_i;
 
         cur = msgs[cur_i].to_string();
-        int prev_size = peers.size();
+        auto prev_size = peers.size();
         auto &w = peers[cur];
         w.call = R_NilValue;
         if (cur_i == 1)
