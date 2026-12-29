@@ -122,6 +122,7 @@ test_that("full SSH connection", {
     expect_equal(result, list(42))
 
     w = workers(n_jobs=2, qsys_id="ssh", reuse=FALSE)
-    result = clustermq::Q(Sys.sleep, time=c(1,2), n_jobs=2)
-    expect_equal(result, list(NULL, NULL))
+    pids = Q(function(x) Sys.getpid(), x=1:2, workers=w, timeout=10L,
+             rettype="integer", chunk_size=1, max_calls_worker=1)
+    expect_length(unique(pids), 2L)
 })
