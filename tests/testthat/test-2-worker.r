@@ -88,8 +88,6 @@ test_that("load package on worker", {
 })
 
 test_that("errors are sent back to master", {
-    skip("this works interactively but evaluates the error on testthat")
-
     m = methods::new(CMQMaster)
     w = methods::new(CMQWorker, m$context())
     addr = m$listen("inproc://endpoint")
