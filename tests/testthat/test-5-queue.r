@@ -107,9 +107,13 @@ test_that("rettype is respected", {
 test_that("worker timeout throws error", {
     skip_on_os("windows")
     w = workers(n_jobs=1, qsys_id="multicore", reuse=FALSE)
-    expect_error(expect_warning(
-        Q(Sys.sleep, 3, rettype="numeric", workers=w, timeout=1L)
-    ))
+    expect_warning(
+        expect_error(
+            Q(Sys.sleep, 3, rettype="numeric", workers=w, timeout=1L),
+            "timed out"
+        ),
+        "Unclean shutdown for PIDs"
+    )
 })
 
 test_that("reusing a pool after a timeout ignores the late result", {
@@ -117,7 +121,6 @@ test_that("reusing a pool after a timeout ignores the late result", {
     w = workers(n_jobs=1, qsys_id="multicore", reuse=TRUE)
     on.exit(w$cleanup())
 
-    # Start the worker before applying the short timeout.
     Q(identity, x="ready", workers=w, timeout=10L)
     slow = function(x) {
         Sys.sleep(1)
