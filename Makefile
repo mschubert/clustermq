@@ -7,7 +7,7 @@ PKGVER = $(shell grep Version: < DESCRIPTION | sed "s/Version: //")
 
 .PHONY: test
 test:
-	PATH=$(BIN):$$PATH $(R) "devtools::test()"
+	PATH=$(BIN):$$PATH $(R) "devtools::test(stop_on_failure=TRUE)"
 
 .PHONY: check
 check:
