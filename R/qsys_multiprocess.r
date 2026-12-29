@@ -3,7 +3,7 @@
 #' Derives from QSys to provide callr-specific functions
 #'
 #' @keywords internal
-MULTIPROCESS = R6::R6Class("MULTIPROCESS",
+MULTIPROCESS = R6Class("MULTIPROCESS",
     inherit = QSys,
 
     public = list(

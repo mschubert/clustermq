@@ -3,7 +3,7 @@
 #' Runs all calls in a single chunk without submitting worker jobs.
 #'
 #' @keywords internal
-LOCAL = R6::R6Class("LOCAL",
+LOCAL = R6Class("LOCAL",
     inherit = QSys,
 
     public = list(

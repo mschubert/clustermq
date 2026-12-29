@@ -3,7 +3,7 @@
 #' Derives from QSys to provide LSF-specific functions
 #'
 #' @keywords internal
-LSF = R6::R6Class("LSF",
+LSF = R6Class("LSF",
     inherit = QSys,
 
     public = list(

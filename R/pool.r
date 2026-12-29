@@ -7,7 +7,7 @@ loadModule("cmq_master", TRUE) # CMQMaster C++ class
 #' implementations can rely on the higher level functionality
 #'
 #' @keywords internal
-Pool = R6::R6Class("Pool",
+Pool = R6Class("Pool",
     public = list(
         initialize = function(addr=sample(host()), reuse=TRUE) {
             private$master = methods::new(CMQMaster)

@@ -3,7 +3,7 @@
 #' Derives from QSys to provide multicore-specific functions
 #'
 #' @keywords internal
-MULTICORE = R6::R6Class("MULTICORE",
+MULTICORE = R6Class("MULTICORE",
     inherit = QSys,
 
     public = list(

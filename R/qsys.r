@@ -7,7 +7,7 @@ loadModule("cmq_master", TRUE) # CMQMaster C++ class
 #' implementations can rely on the higher level functionality
 #'
 #' @keywords internal
-QSys = R6::R6Class("QSys",
+QSys = R6Class("QSys",
     public = list(
         # Create a class instance
         #

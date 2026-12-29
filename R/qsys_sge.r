@@ -4,7 +4,7 @@
 #' Derives from QSys to provide SGE-specific functions
 #'
 #' @keywords internal
-SGE = R6::R6Class("SGE",
+SGE = R6Class("SGE",
     inherit = QSys,
     cloneable = FALSE,
 
@@ -64,7 +64,7 @@ SGE = R6::R6Class("SGE",
 )
 
 # Open Cluster Scheduler (OCS)
-OCS = R6::R6Class("OCS",
+OCS = R6Class("OCS",
     inherit = SGE,
     cloneable = FALSE,
 
@@ -76,7 +76,7 @@ OCS = R6::R6Class("OCS",
 )
 
 # Gridware Cluster Scheduler (GCS)
-GCS = R6::R6Class("GCS",
+GCS = R6Class("GCS",
     inherit = SGE,
     cloneable = FALSE,
 
@@ -87,7 +87,7 @@ GCS = R6::R6Class("GCS",
     )
 )
 
-PBS = R6::R6Class("PBS",
+PBS = R6Class("PBS",
     inherit = SGE,
     cloneable = FALSE,
 
@@ -99,7 +99,7 @@ PBS = R6::R6Class("PBS",
     )
 )
 
-TORQUE = R6::R6Class("TORQUE",
+TORQUE = R6Class("TORQUE",
     inherit = SGE,
     cloneable = FALSE,
 

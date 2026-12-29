@@ -109,7 +109,7 @@ test_that("work_chunk on multiprocess", {
 })
 
 test_that("worker creation passes template filling values", {
-    TMPL_FILLER <<- R6::R6Class("TMPL_FILLER",
+    TMPL_FILLER <<- R6Class("TMPL_FILLER",
         inherit = QSys,
         public = list(
             initialize = function(addr, n_jobs, master, ...) {
